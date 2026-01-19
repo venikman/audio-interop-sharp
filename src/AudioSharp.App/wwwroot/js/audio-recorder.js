@@ -46,6 +46,11 @@ window.audioRecorder = (() => {
       recorder.destroy();
     }
 
+    if (audioContext) {
+      audioContext.close().catch(() => {});
+      audioContext = null;
+    }
+
     recorder = null;
     stream = null;
     isRecording = false;
@@ -238,14 +243,19 @@ window.audioRecorder = (() => {
     oscillator.stop(startAt + duration);
   };
 
-  const playCue = (cue) => {
+  const playCue = async (cue) => {
     const context = getAudioContext();
     if (!context) {
       return false;
     }
 
+    const validCues = ["start", "stop", "pause", "resume"];
+    if (!validCues.includes(cue)) {
+      return false;
+    }
+
     if (context.state === "suspended") {
-      context.resume();
+      await context.resume();
     }
 
     const gainNode = context.createGain();
@@ -268,8 +278,6 @@ window.audioRecorder = (() => {
         playTone(context, 780, now, 0.08, gainNode);
         playTone(context, 1040, now + 0.09, 0.08, gainNode);
         break;
-      default:
-        return false;
     }
 
     return true;
