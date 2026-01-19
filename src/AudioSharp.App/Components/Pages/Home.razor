@@ -28,10 +28,10 @@
         <section class="space-y-4">
             <span class="inline-flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.3em] text-brand-500">Agentic audio to FHIR</span>
             <h1 class="text-4xl leading-[1.05] tracking-[-0.02em] text-ink-900 sm:text-5xl lg:text-[3.75rem]">Capture Patient Concerns</h1>
-            <p class="text-sm leading-6 text-ink-500">
+            <p class="text-sm leading-6 text-ink-700">
                 Record or upload audio, extract concerns, and generate FHIR R4 Observation bundles with a review step.
             </p>
-            <div class="flex flex-wrap gap-2 text-[12px] font-semibold uppercase tracking-[0.2em] text-ink-500">
+            <div class="flex flex-wrap gap-2 text-[12px] font-semibold uppercase tracking-[0.2em] text-ink-700">
                 <span class="rounded-full border border-black/20 bg-surface-soft px-3 py-1">OpenRouter audio</span>
                 <span class="rounded-full border border-black/20 bg-surface-soft px-3 py-1">Text: @ProviderOptions.Value.TextProvider</span>
                 <span class="rounded-full border border-black/20 bg-surface-soft px-3 py-1">FHIR R4 Observations</span>
@@ -39,45 +39,54 @@
         </section>
 
         <section class="rounded-card border border-black/20 bg-surface p-4 shadow-card">
-            <div class="text-[12px] font-semibold uppercase tracking-[0.3em] text-ink-500">Table of contents</div>
+            <div class="text-[12px] font-semibold uppercase tracking-[0.3em] text-ink-700">Table of contents</div>
+            <div class="mt-3" role="progressbar" aria-label="Workflow progress" aria-valuemin="1" aria-valuemax="@TotalSteps" aria-valuenow="@CurrentStep">
+                <div class="flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.2em] text-ink-700">
+                    <span>Progress</span>
+                    <span>Step @CurrentStep of @TotalSteps</span>
+                </div>
+                <div class="mt-2 h-1.5 w-full rounded-full bg-black/20">
+                    <div class="h-1.5 rounded-full bg-brand-500 transition" style="width: @ProgressPercent%"></div>
+                </div>
+            </div>
             <div class="relative mt-4">
                 <span class="pointer-events-none absolute left-1 top-2 h-[calc(100%-0.5rem)] w-px bg-black/20"></span>
-                <ol class="space-y-3 pl-4 text-[12px] font-semibold uppercase tracking-[0.2em] text-ink-500">
+                <ol class="space-y-3 pl-4 text-[12px] font-semibold uppercase tracking-[0.2em] text-ink-700">
                     <li>
-                        <a class="group flex items-center gap-3 transition hover:text-ink-900" href="#capture">
-                            <span class="text-[12px] text-ink-500">01</span>
-                            <span class="mt-0.5 h-1.5 w-1.5 rounded-full bg-brand-500/80 transition group-hover:bg-brand-500"></span>
-                            <span class="flex-1 border-b border-black/20 pb-2">Capture</span>
+                        <a class="@GetTocLinkClass(1)" href="#capture" aria-current="@(CurrentStep == 1 ? "step" : null)">
+                            <span class="@GetTocNumberClass(1)">01</span>
+                            <span class="@GetTocDotClass(1)"></span>
+                            <span class="@GetTocLabelClass(1)">Capture</span>
                         </a>
                     </li>
                     <li>
-                        <a class="group flex items-center gap-3 transition hover:text-ink-900" href="#concerns">
-                            <span class="text-[12px] text-ink-500">02</span>
-                            <span class="mt-0.5 h-1.5 w-1.5 rounded-full bg-brand-500/60 transition group-hover:bg-brand-500"></span>
-                            <span class="flex-1 border-b border-black/20 pb-2">Extracted concerns</span>
+                        <a class="@GetTocLinkClass(2)" href="#concerns" aria-current="@(CurrentStep == 2 ? "step" : null)">
+                            <span class="@GetTocNumberClass(2)">02</span>
+                            <span class="@GetTocDotClass(2)"></span>
+                            <span class="@GetTocLabelClass(2)">Extracted concerns</span>
                         </a>
                     </li>
                     <li>
-                        <a class="group flex items-center gap-3 transition hover:text-ink-900" href="#followups">
-                            <span class="text-[12px] text-ink-500">03</span>
-                            <span class="mt-0.5 h-1.5 w-1.5 rounded-full bg-brand-500/60 transition group-hover:bg-brand-500"></span>
-                            <span class="flex-1 border-b border-black/20 pb-2">Follow-up questions</span>
+                        <a class="@GetTocLinkClass(3)" href="#followups" aria-current="@(CurrentStep == 3 ? "step" : null)">
+                            <span class="@GetTocNumberClass(3)">03</span>
+                            <span class="@GetTocDotClass(3)"></span>
+                            <span class="@GetTocLabelClass(3)">Follow-up questions</span>
                         </a>
                     </li>
                     <li>
-                        <a class="group flex items-center gap-3 transition hover:text-ink-900" href="#bundle">
-                            <span class="text-[12px] text-ink-500">04</span>
-                            <span class="mt-0.5 h-1.5 w-1.5 rounded-full bg-brand-500/60 transition group-hover:bg-brand-500"></span>
-                            <span class="flex-1 border-b border-black/20 pb-2">FHIR bundle</span>
+                        <a class="@GetTocLinkClass(4)" href="#bundle" aria-current="@(CurrentStep == 4 ? "step" : null)">
+                            <span class="@GetTocNumberClass(4)">04</span>
+                            <span class="@GetTocDotClass(4)"></span>
+                            <span class="@GetTocLabelClass(4)">FHIR bundle</span>
                         </a>
                     </li>
                     @if (RecentRecords.Count > 0)
                     {
                         <li>
-                            <a class="group flex items-center gap-3 transition hover:text-ink-900" href="#recent">
-                                <span class="text-[12px] text-ink-500">05</span>
-                                <span class="mt-0.5 h-1.5 w-1.5 rounded-full bg-brand-500/60 transition group-hover:bg-brand-500"></span>
-                                <span class="flex-1 border-b border-black/20 pb-2">Recent captures</span>
+                            <a class="@GetTocLinkClass(5)" href="#recent">
+                                <span class="@GetTocNumberClass(5)">05</span>
+                                <span class="@GetTocDotClass(5)"></span>
+                                <span class="@GetTocLabelClass(5)">Recent captures</span>
                             </a>
                         </li>
                     }
@@ -111,53 +120,98 @@
                 </div>
             </div>
 
-            <div class="mt-4 flex flex-wrap gap-2">
+            <div class="mt-4 flex flex-wrap gap-2" role="group" aria-label="Recording controls">
                 <button type="button"
                         class="inline-flex items-center justify-center rounded-full bg-brand-500 px-4 py-2 text-[12px] font-semibold uppercase tracking-[0.2em] text-ink-950 shadow-raise transition hover:bg-brand-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-200 disabled:cursor-not-allowed disabled:opacity-40"
                         @onclick="StartRecordingAsync"
-                        disabled="@IsRecording">
+                        disabled="@IsRecording"
+                        aria-label="Start recording">
                     Start recording
+                </button>
+                <button type="button"
+                        class="@GetPauseButtonClass()"
+                        @onclick="ToggleRecordingPauseAsync"
+                        disabled="@(!IsRecording || IsProcessing)"
+                        aria-pressed="@IsRecordingPaused"
+                        aria-label="Pause or resume recording">
+                    @(IsRecordingPaused ? "Resume" : "Pause")
                 </button>
                 <button type="button"
                         class="inline-flex items-center justify-center rounded-full border border-black/20 bg-surface px-4 py-2 text-[12px] font-semibold uppercase tracking-[0.2em] text-ink-700 transition hover:border-black/40 hover:text-ink-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-200 disabled:cursor-not-allowed disabled:opacity-40"
                         @onclick="StopRecordingAsync"
-                        disabled="@(!IsRecording || IsProcessing)">
+                        disabled="@(!IsRecording || IsProcessing)"
+                        aria-label="Stop recording and analyze">
                     Stop & analyze
                 </button>
                 <button type="button"
                         class="inline-flex items-center justify-center rounded-full border border-black/20 bg-surface px-4 py-2 text-[12px] font-semibold uppercase tracking-[0.2em] text-ink-700 transition hover:border-black/40 hover:text-ink-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-200 disabled:cursor-not-allowed disabled:opacity-40"
                         @onclick="CancelProcessing"
-                        disabled="@(!IsProcessing)">
+                        disabled="@(!IsProcessing)"
+                        aria-label="Cancel processing">
                     Cancel
                 </button>
             </div>
 
-            <div class="mt-4 flex flex-wrap items-center gap-3 text-[12px] font-semibold uppercase tracking-[0.2em] text-ink-500">
+            <div class="mt-4 flex flex-wrap items-center gap-3 text-[12px] font-semibold uppercase tracking-[0.2em] text-ink-700" role="group" aria-label="Recording duration">
                 <span>Recording</span>
-                <span class="rounded-full border border-black/20 bg-surface-soft px-2.5 py-1 text-[12px] font-semibold text-ink-500">@FormatTime(RecordingSeconds) / @FormatTime(MaxRecordingSeconds)</span>
-                <span class="text-[12px] text-ink-500 sm:ml-auto">Max @MaxRecordingSeconds s</span>
+                <span class="rounded-full border border-black/20 bg-surface-soft px-2.5 py-1 text-[12px] font-semibold text-ink-700"
+                      role="timer"
+                      aria-live="off"
+                      aria-atomic="true"
+                      aria-label="@RecordingTimerLabel">
+                    @FormatTime(RecordingSeconds) / @FormatTime(MaxRecordingSeconds)
+                </span>
+                <span class="text-[12px] text-ink-700 sm:ml-auto">Max @MaxRecordingSeconds s</span>
             </div>
+            <span class="sr-only" aria-live="polite" aria-atomic="true">@RecordingAnnouncement</span>
 
             <div class="mt-4 rounded-2xl border border-dashed border-black/20 bg-surface-soft p-4">
-                <InputFile class="block w-full text-sm text-ink-700 file:mr-4 file:rounded-none file:border-0 file:bg-brand-500 file:px-4 file:py-2 file:text-xs file:font-semibold file:text-ink-950 hover:file:bg-brand-400"
+                <label for="audioUpload" class="text-[12px] font-semibold uppercase tracking-[0.3em] text-ink-700">Upload audio</label>
+                <InputFile id="audioUpload"
+                           class="mt-2 block w-full text-sm text-ink-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-200 file:mr-4 file:rounded-none file:border-0 file:bg-brand-500 file:px-4 file:py-2 file:text-xs file:font-semibold file:text-ink-950 hover:file:bg-brand-400"
                            OnChange="OnFileSelectedAsync"
-                           accept="audio/*" />
-                <p class="mt-2 text-xs text-ink-500">Recording produces 16 kHz mono WAV. For best results, upload WAV or MP3.</p>
+                           accept="audio/*"
+                           aria-describedby="@AudioUploadDescribedBy"
+                           aria-invalid="@(!string.IsNullOrWhiteSpace(UploadValidationMessage))" />
+                <p id="audioUploadHelp" class="mt-2 text-xs text-ink-700">Recording produces 16 kHz mono WAV. For best results, upload WAV or MP3.</p>
+                @if (!string.IsNullOrWhiteSpace(UploadValidationMessage))
+                {
+                    <div id="audioUploadError" class="mt-2 rounded-2xl border border-red-600 bg-red-600/10 px-3 py-2 text-xs font-semibold text-red-600" role="alert">
+                        @UploadValidationMessage
+                    </div>
+                }
             </div>
 
-            <div class="mt-4 flex items-center gap-3 text-sm font-semibold text-ink-500">
-                <span class="h-2.5 w-2.5 rounded-full bg-black/20 transition data-[state=recording]:bg-rose-500 data-[state=recording]:shadow-[0_0_0_6px_rgba(244,63,94,0.2)] data-[state=processing]:bg-amber-400 data-[state=processing]:shadow-[0_0_0_6px_rgba(251,191,36,0.25)] data-[state=ready]:bg-emerald-500 data-[state=ready]:shadow-[0_0_0_6px_rgba(16,185,129,0.2)] data-[state=error]:bg-red-600 data-[state=error]:shadow-[0_0_0_6px_rgba(220,38,38,0.2)]"
-                      data-state="@StatusState"></span>
-                <span>@StatusMessage</span>
+            <div class="mt-4 rounded-2xl border border-black/20 bg-surface-soft p-4 transition data-[state=recording]:border-rose-400 data-[state=recording]:bg-rose-500/10 data-[state=paused]:border-amber-400 data-[state=paused]:bg-amber-400/10 data-[state=processing]:border-brand-300/80 data-[state=processing]:bg-brand-500/10 data-[state=ready]:border-emerald-400 data-[state=ready]:bg-emerald-400/10 data-[state=error]:border-red-600 data-[state=error]:bg-red-600/10"
+                 data-state="@StatusState"
+                 role="@StatusRole"
+                 aria-live="@StatusLive"
+                 aria-atomic="true">
+                <div class="flex items-start gap-3">
+                    <span class="mt-1 h-2.5 w-2.5 rounded-full bg-black/20 transition data-[state=recording]:bg-rose-500 data-[state=recording]:shadow-[0_0_0_6px_rgba(244,63,94,0.2)] data-[state=paused]:bg-amber-400 data-[state=paused]:shadow-[0_0_0_6px_rgba(251,191,36,0.25)] data-[state=processing]:bg-amber-400 data-[state=processing]:shadow-[0_0_0_6px_rgba(251,191,36,0.25)] data-[state=ready]:bg-emerald-500 data-[state=ready]:shadow-[0_0_0_6px_rgba(16,185,129,0.2)] data-[state=error]:bg-red-600 data-[state=error]:shadow-[0_0_0_6px_rgba(220,38,38,0.2)]"
+                          data-state="@StatusState"></span>
+                    <div class="space-y-1">
+                        <div class="text-[12px] font-semibold uppercase tracking-[0.2em] text-ink-700">@StatusLabel</div>
+                        <div class="text-sm font-semibold text-ink-900">@StatusMessage</div>
+                    </div>
+                </div>
             </div>
 
             <div class="mt-5 space-y-3">
                 <label for="transcript" class="text-[12px] font-semibold uppercase tracking-[0.3em] text-ink-700">Transcript</label>
                 <textarea id="transcript"
-                          rows="6"
+                          rows="4"
                           class="w-full rounded-2xl border border-black/20 bg-surface px-4 py-2.5 text-sm text-ink-900 placeholder:text-ink-500 shadow-sm focus:border-accent-400 focus:outline-none focus:ring-2 focus:ring-accent-200"
                           @bind-value="Transcript"
-                          @bind-value:event="oninput"></textarea>
+                          @bind-value:event="oninput"
+                          aria-describedby="@TranscriptDescribedBy"
+                          aria-invalid="@(!string.IsNullOrWhiteSpace(TranscriptValidationMessage))"></textarea>
+                @if (!string.IsNullOrWhiteSpace(TranscriptValidationMessage))
+                {
+                    <div id="transcriptValidation" class="rounded-2xl border border-red-600 bg-red-600/10 px-3 py-2 text-xs font-semibold text-red-600" role="alert">
+                        @TranscriptValidationMessage
+                    </div>
+                }
                 <button type="button"
                         class="inline-flex items-center justify-center rounded-full border border-black/20 bg-surface px-4 py-2 text-[12px] font-semibold uppercase tracking-[0.2em] text-ink-700 transition hover:border-black/40 hover:text-ink-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-200 disabled:cursor-not-allowed disabled:opacity-40"
                         @onclick="ExtractFromTranscriptAsync"
@@ -180,7 +234,7 @@
                     {
                         <div class="rounded-2xl border border-black/20 bg-surface p-4">
                             <div class="text-sm font-semibold text-ink-900">@concern.Summary</div>
-                            <div class="mt-2 flex flex-wrap gap-2 text-xs text-ink-500">
+                            <div class="mt-2 flex flex-wrap gap-2 text-xs text-ink-700">
                                 <span>Severity: @(string.IsNullOrWhiteSpace(concern.Severity) ? "unknown" : concern.Severity)</span>
                                 @if (!string.IsNullOrWhiteSpace(concern.Onset))
                                 {
@@ -201,7 +255,7 @@
                             }
                             @if (!string.IsNullOrWhiteSpace(concern.PatientQuote))
                             {
-                                <div class="mt-3 border-l-4 border-brand-300/80 pl-3 text-sm italic text-ink-500">"@concern.PatientQuote"</div>
+                                <div class="mt-3 border-l-4 border-brand-300/80 pl-3 text-sm italic text-ink-700">"@concern.PatientQuote"</div>
                             }
                         </div>
                     }
@@ -213,7 +267,7 @@
                 <div class="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
                     <div>
                         <div class="text-sm font-semibold text-ink-700">Agentic follow-up</div>
-                        <div class="text-sm text-ink-500">Generate targeted questions for missing severity, onset, duration, impact, and context.</div>
+                        <div class="text-sm text-ink-700">Generate targeted questions for missing severity, onset, duration, impact, and context.</div>
                     </div>
                     <div class="flex flex-wrap gap-2">
                         <button type="button"
@@ -233,7 +287,7 @@
 
                 @if (FollowUpEntries.Count == 0)
                 {
-                    <p class="mt-4 text-sm text-ink-500">No follow-up questions yet.</p>
+                    <p class="mt-4 text-sm text-ink-700">No follow-up questions yet.</p>
                 }
                 else
                 {
@@ -241,13 +295,14 @@
                         @foreach (var entry in FollowUpEntries)
                         {
                             <div class="rounded-2xl border border-black/20 bg-surface p-4">
-                                <div class="text-[12px] font-semibold uppercase tracking-[0.2em] text-ink-500">@entry.Question.ConcernSummary</div>
+                                <div class="text-[12px] font-semibold uppercase tracking-[0.2em] text-ink-700">@entry.Question.ConcernSummary</div>
                                 <div class="mt-2 text-sm font-semibold text-ink-700">@entry.Question.Question</div>
                                 <textarea rows="2"
                                           class="mt-2 w-full rounded-2xl border border-black/20 bg-surface px-3 py-2 text-sm text-ink-900 placeholder:text-ink-500 shadow-sm focus:border-accent-400 focus:outline-none focus:ring-2 focus:ring-accent-200"
                                           @bind-value="entry.Answer"
                                           @bind-value:event="oninput"
-                                          placeholder="Type the patient response"></textarea>
+                                          placeholder="Type the patient response"
+                                          aria-label="@entry.Question.Question"></textarea>
                             </div>
                         }
                     </div>
@@ -255,7 +310,7 @@
 
                 @if (!string.IsNullOrWhiteSpace(FollowUpStatusMessage))
                 {
-                    <div class="mt-3 text-sm text-ink-500">@FollowUpStatusMessage</div>
+                    <div class="mt-3 text-sm text-ink-700">@FollowUpStatusMessage</div>
                 }
             </div>
 
@@ -273,19 +328,19 @@
                     Send to FHIR
                 </button>
             </div>
-            @if (!string.IsNullOrWhiteSpace(FhirStatusMessage))
+            @if (!string.IsNullOrWhiteSpace(FhirStatusMessage) || !IsFhirConfigured)
             {
-                <div class="mt-3 text-sm text-ink-500">@FhirStatusMessage</div>
-            }
-            else if (!IsFhirConfigured)
-            {
-                <div class="mt-3 text-sm text-ink-500">Configure FhirServer:BaseUrl to enable sending.</div>
+                <div class="@GetFhirStatusClass()" role="@FhirStatusRole" aria-live="@FhirStatusLive" aria-atomic="true">
+                    @(string.IsNullOrWhiteSpace(FhirStatusMessage)
+                        ? "Configure FhirServer:BaseUrl to enable sending."
+                        : FhirStatusMessage)
+                </div>
             }
 
             <h2 id="bundle" class="scroll-mt-24 mt-8 text-lg font-semibold tracking-tight text-ink-900">FHIR Observation bundle</h2>
             @if (string.IsNullOrWhiteSpace(BundleJson))
             {
-                <p class="mt-2 text-sm text-ink-500">Bundle JSON will appear here after extraction.</p>
+                <p class="mt-2 text-sm text-ink-700">Bundle JSON will appear here after extraction.</p>
             }
             else
             {
@@ -302,7 +357,7 @@
                     {
                         <div class="rounded-2xl border border-black/20 bg-surface p-4">
                             <div class="text-sm font-semibold text-ink-900">@record.CreatedAtUtc.ToLocalTime().ToString("g")</div>
-                            <div class="mt-1 text-sm text-ink-500">@(record.SubjectDisplay ?? record.SubjectReference ?? "Unknown subject")</div>
+                            <div class="mt-1 text-sm text-ink-700">@(record.SubjectDisplay ?? record.SubjectReference ?? "Unknown subject")</div>
                         </div>
                     }
                 </div>
@@ -313,15 +368,30 @@
 @code {
     private string SubjectReference { get; set; } = string.Empty;
     private string SubjectDisplay { get; set; } = string.Empty;
-    private string Transcript { get; set; } = string.Empty;
+    private string _transcript = string.Empty;
+    private string Transcript
+    {
+        get => _transcript;
+        set
+        {
+            _transcript = value;
+            TranscriptValidationMessage = string.Empty;
+        }
+    }
     private string StatusMessage { get; set; } = "Ready.";
-    private string StatusState { get; set; } = "idle";
+    private string StatusState { get; set; } = "ready";
     private string BundleJson { get; set; } = string.Empty;
     private string FhirStatusMessage { get; set; } = string.Empty;
+    private string FhirStatusState { get; set; } = "idle";
     private string FollowUpStatusMessage { get; set; } = string.Empty;
+    private string UploadValidationMessage { get; set; } = string.Empty;
+    private string TranscriptValidationMessage { get; set; } = string.Empty;
+    private string RecordingAnnouncement { get; set; } = string.Empty;
     private int RecordingSeconds { get; set; }
+    private int WorkflowStep { get; set; } = 1;
 
     private bool IsRecording { get; set; }
+    private bool IsRecordingPaused { get; set; }
     private bool IsProcessing { get; set; }
     private bool IsSendingToFhir { get; set; }
 
@@ -339,6 +409,31 @@
     private bool CanGenerateFollowUps => !IsProcessing && !IsRecording && Concerns.Count > 0;
     private bool CanApplyFollowUps =>
         !IsProcessing && !IsRecording && FollowUpEntries.Any(entry => !string.IsNullOrWhiteSpace(entry.Answer));
+    private int TotalSteps => 4;
+    private int CurrentStep => Math.Clamp(WorkflowStep, 1, TotalSteps);
+    private int ProgressPercent =>
+        (int)Math.Round(CurrentStep / (double)TotalSteps * 100, MidpointRounding.AwayFromZero);
+    private string StatusLabel => StatusState switch
+    {
+        "recording" => "Recording active",
+        "paused" => "Recording paused",
+        "processing" => "Processing",
+        "ready" => "Ready",
+        "error" => "Action needed",
+        _ => "Idle"
+    };
+    private string StatusRole => StatusState == "error" ? "alert" : "status";
+    private string StatusLive => StatusState == "error" ? "assertive" : "polite";
+    private string FhirStatusRole => FhirStatusState == "error" ? "alert" : "status";
+    private string FhirStatusLive => FhirStatusState == "error" ? "assertive" : "polite";
+    private string RecordingTimerLabel =>
+        $"Recording time {FormatTime(RecordingSeconds)} of {FormatTime(MaxRecordingSeconds)}";
+    private string AudioUploadDescribedBy =>
+        string.IsNullOrWhiteSpace(UploadValidationMessage)
+            ? "audioUploadHelp"
+            : "audioUploadHelp audioUploadError";
+    private string? TranscriptDescribedBy =>
+        string.IsNullOrWhiteSpace(TranscriptValidationMessage) ? null : "transcriptValidation";
 
     protected override async Task OnInitializedAsync()
     {
@@ -347,16 +442,23 @@
 
     private async Task StartRecordingAsync()
     {
+        ClearValidationMessages();
+        FhirStatusMessage = string.Empty;
+        FhirStatusState = "idle";
+        WorkflowStep = 1;
+
         try
         {
             await JsRuntime.InvokeVoidAsync("audioRecorder.start");
             IsRecording = true;
+            IsRecordingPaused = false;
             RecordingSeconds = 0;
-            FhirStatusMessage = string.Empty;
             ResetFollowUps();
             StartRecordingTimer();
             StatusMessage = "Recording...";
             StatusState = "recording";
+            RecordingAnnouncement = "Recording started.";
+            await PlayStatusCueAsync("start");
         }
         catch (Exception ex)
         {
@@ -373,12 +475,16 @@
         }
 
         IsRecording = false;
+        IsRecordingPaused = false;
+        ClearValidationMessages();
         ResetProcessing();
         ResetFollowUps();
         IsProcessing = true;
         StopRecordingTimer();
         StatusMessage = "Processing audio...";
         StatusState = "processing";
+        RecordingAnnouncement = $"Recording stopped at {FormatTime(RecordingSeconds)}.";
+        await PlayStatusCueAsync("stop");
 
         try
         {
@@ -391,7 +497,7 @@
             if (string.IsNullOrWhiteSpace(response.Transcript))
             {
                 StatusMessage = "No audio captured.";
-                StatusState = "idle";
+                StatusState = "error";
                 return;
             }
 
@@ -401,6 +507,7 @@
             BundleJson = response.BundleJson;
             StatusMessage = "Analysis complete.";
             StatusState = "ready";
+            WorkflowStep = 2;
         }
         catch (OperationCanceledException)
         {
@@ -418,6 +525,58 @@
         }
     }
 
+    private async Task ToggleRecordingPauseAsync()
+    {
+        if (!IsRecording || IsProcessing)
+        {
+            return;
+        }
+
+        if (IsRecordingPaused)
+        {
+            await ResumeRecordingAsync();
+            return;
+        }
+
+        await PauseRecordingAsync();
+    }
+
+    private async Task PauseRecordingAsync()
+    {
+        try
+        {
+            await JsRuntime.InvokeVoidAsync("audioRecorder.pause");
+            IsRecordingPaused = true;
+            StatusMessage = "Recording paused.";
+            StatusState = "paused";
+            RecordingAnnouncement = $"Recording paused at {FormatTime(RecordingSeconds)}.";
+            await PlayStatusCueAsync("pause");
+        }
+        catch (Exception ex)
+        {
+            StatusMessage = $"Pause failed: {ex.Message}";
+            StatusState = "error";
+        }
+    }
+
+    private async Task ResumeRecordingAsync()
+    {
+        try
+        {
+            await JsRuntime.InvokeVoidAsync("audioRecorder.resume");
+            IsRecordingPaused = false;
+            StatusMessage = "Recording resumed.";
+            StatusState = "recording";
+            RecordingAnnouncement = $"Recording resumed at {FormatTime(RecordingSeconds)}.";
+            await PlayStatusCueAsync("resume");
+        }
+        catch (Exception ex)
+        {
+            StatusMessage = $"Resume failed: {ex.Message}";
+            StatusState = "error";
+        }
+    }
+
     private async Task OnFileSelectedAsync(InputFileChangeEventArgs args)
     {
         var file = args.File;
@@ -426,9 +585,20 @@
             return;
         }
 
+        ClearValidationMessages();
+        if (file.Size > MaxAudioBytes)
+        {
+            UploadValidationMessage = $"File exceeds the {FormatBytes(MaxAudioBytes)} limit.";
+            StatusMessage = "Upload validation failed.";
+            StatusState = "error";
+            return;
+        }
+
+        WorkflowStep = 1;
         ResetProcessing();
         ResetFollowUps();
         FhirStatusMessage = string.Empty;
+        FhirStatusState = "idle";
         StatusMessage = "Processing audio file...";
         StatusState = "processing";
 
@@ -452,13 +622,18 @@
     {
         if (string.IsNullOrWhiteSpace(Transcript))
         {
+            TranscriptValidationMessage = "Transcript is required before extraction.";
+            StatusMessage = TranscriptValidationMessage;
+            StatusState = "error";
             return;
         }
 
+        ClearValidationMessages();
         ResetProcessing();
         IsProcessing = true;
         ResetFollowUps();
         FhirStatusMessage = string.Empty;
+        FhirStatusState = "idle";
         StatusMessage = "Extracting concerns...";
         StatusState = "processing";
 
@@ -470,6 +645,7 @@
             UpdateResults(extraction);
             StatusMessage = "Extraction complete.";
             StatusState = "ready";
+            WorkflowStep = 2;
         }
         catch (OperationCanceledException)
         {
@@ -489,6 +665,7 @@
 
     private async Task ProcessAudioAsync(AudioInput audioInput)
     {
+        ClearValidationMessages();
         ResetProcessing();
         IsProcessing = true;
         ResetFollowUps();
@@ -508,6 +685,7 @@
             BundleJson = JsonSerializer.Serialize(result.Bundle, JsonOptions);
             StatusMessage = "Analysis complete.";
             StatusState = "ready";
+            WorkflowStep = 2;
         }
         catch (OperationCanceledException)
         {
@@ -574,6 +752,7 @@
     private void UpdateBundle(IReadOnlyList<ConcernItem> concerns)
     {
         FhirStatusMessage = string.Empty;
+        FhirStatusState = "idle";
 
         var context = new ProcessingContext(
             string.IsNullOrWhiteSpace(SubjectReference) ? null : SubjectReference,
@@ -591,6 +770,7 @@
             return;
         }
 
+        ClearValidationMessages();
         ResetProcessing();
         IsProcessing = true;
         FollowUpStatusMessage = "Generating follow-up questions...";
@@ -613,6 +793,7 @@
                 : "Answer the questions and apply the updates.";
             StatusMessage = "Follow-up questions ready.";
             StatusState = "ready";
+            WorkflowStep = FollowUpEntries.Count == 0 ? 4 : 3;
         }
         catch (OperationCanceledException)
         {
@@ -639,6 +820,7 @@
             return;
         }
 
+        ClearValidationMessages();
         ResetProcessing();
         IsProcessing = true;
         FollowUpStatusMessage = "Applying follow-up answers...";
@@ -665,6 +847,7 @@
             FollowUpStatusMessage = "Concerns updated with follow-up answers.";
             StatusMessage = "Concerns updated.";
             StatusState = "ready";
+            WorkflowStep = 4;
         }
         catch (OperationCanceledException)
         {
@@ -693,6 +876,7 @@
 
         IsSendingToFhir = true;
         FhirStatusMessage = "Sending bundle to FHIR server...";
+        FhirStatusState = "processing";
 
         try
         {
@@ -704,15 +888,92 @@
                     ? "FHIR server accepted the bundle."
                     : $"FHIR server accepted the bundle: {result.Location}")
                 : $"FHIR server returned {result.StatusCode}.";
+            FhirStatusState = result.Success ? "ready" : "error";
+            WorkflowStep = 4;
         }
         catch (Exception ex)
         {
             FhirStatusMessage = $"FHIR send failed: {ex.Message}";
+            FhirStatusState = "error";
         }
         finally
         {
             IsSendingToFhir = false;
         }
+    }
+
+    private string GetTocLinkClass(int step)
+    {
+        var tone = CurrentStep == step
+            ? "text-ink-900"
+            : "text-ink-700 hover:text-ink-900";
+        return $"group flex items-center gap-3 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-200 {tone}";
+    }
+
+    private string GetTocNumberClass(int step) =>
+        CurrentStep == step ? "text-[12px] text-ink-900" : "text-[12px] text-ink-700";
+
+    private string GetTocDotClass(int step) =>
+        CurrentStep == step
+            ? "mt-0.5 h-2.5 w-2.5 rounded-full bg-brand-500 shadow-raise transition"
+            : "mt-0.5 h-1.5 w-1.5 rounded-full bg-brand-500/60 transition group-hover:bg-brand-500";
+
+    private string GetTocLabelClass(int step) =>
+        CurrentStep == step
+            ? "flex-1 border-b border-brand-300/80 pb-2 text-ink-900"
+            : "flex-1 border-b border-black/20 pb-2 text-ink-700";
+
+    private string GetPauseButtonClass()
+    {
+        var baseClass = "inline-flex items-center justify-center rounded-full border px-4 py-2 text-[12px] font-semibold uppercase tracking-[0.2em] transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-200 disabled:cursor-not-allowed disabled:opacity-40";
+        return IsRecordingPaused
+            ? $"{baseClass} border-amber-400 bg-amber-400/10 text-ink-900"
+            : $"{baseClass} border-black/20 bg-surface text-ink-700 hover:border-black/40 hover:text-ink-900";
+    }
+
+    private string GetFhirStatusClass()
+    {
+        const string baseClass = "mt-3 rounded-2xl border px-4 py-3 text-sm font-semibold";
+        return FhirStatusState switch
+        {
+            "processing" => $"{baseClass} border-brand-300/80 bg-brand-500/10 text-ink-900",
+            "ready" => $"{baseClass} border-emerald-400 bg-emerald-400/10 text-ink-900",
+            "error" => $"{baseClass} border-red-600 bg-red-600/10 text-red-600",
+            _ => $"{baseClass} border-black/20 bg-surface-soft text-ink-700"
+        };
+    }
+
+    private void ClearValidationMessages()
+    {
+        UploadValidationMessage = string.Empty;
+        TranscriptValidationMessage = string.Empty;
+    }
+
+    private async Task PlayStatusCueAsync(string cue)
+    {
+        try
+        {
+            await JsRuntime.InvokeVoidAsync("audioRecorder.playCue", cue);
+        }
+        catch
+        {
+            // Ignore audio cue failures to avoid blocking capture flow.
+        }
+    }
+
+    private static string FormatBytes(long bytes)
+    {
+        const double scale = 1024;
+        var sizes = new[] { "B", "KB", "MB", "GB" };
+        var order = 0;
+        var len = (double)bytes;
+        while (len >= scale && order < sizes.Length - 1)
+        {
+            order++;
+            len /= scale;
+        }
+
+        return $"{len:0.#} {sizes[order]}";
     }
 
     private void CancelProcessing()
@@ -760,7 +1021,17 @@
                     return;
                 }
 
+                if (IsRecordingPaused)
+                {
+                    await InvokeAsync(StateHasChanged);
+                    continue;
+                }
+
                 RecordingSeconds++;
+                if (RecordingSeconds % 15 == 0)
+                {
+                    RecordingAnnouncement = $"Recording time {FormatTime(RecordingSeconds)}.";
+                }
                 await InvokeAsync(StateHasChanged);
 
                 if (RecordingSeconds >= MaxRecordingSeconds)
