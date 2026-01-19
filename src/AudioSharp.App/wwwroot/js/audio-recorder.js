@@ -7,8 +7,10 @@ window.audioRecorder = (() => {
   let recorder = null;
   let stream = null;
   let isRecording = false;
+  let isPaused = false;
   let options = { ...defaultOptions };
   let antiforgeryToken = null;
+  let audioContext = null;
 
   const getAntiforgeryToken = async () => {
     if (antiforgeryToken) {
@@ -44,9 +46,15 @@ window.audioRecorder = (() => {
       recorder.destroy();
     }
 
+    if (audioContext) {
+      audioContext.close().catch(() => {});
+      audioContext = null;
+    }
+
     recorder = null;
     stream = null;
     isRecording = false;
+    isPaused = false;
   };
 
   const start = async (customOptions = {}) => {
@@ -55,6 +63,7 @@ window.audioRecorder = (() => {
     }
 
     options = { ...defaultOptions, ...customOptions };
+    isPaused = false;
 
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
       throw new Error("Audio capture is not supported in this browser.");
@@ -85,11 +94,32 @@ window.audioRecorder = (() => {
 
       recorder.startRecording();
       isRecording = true;
+      isPaused = false;
       return true;
     } catch (error) {
       cleanup();
       throw error;
     }
+  };
+
+  const pause = () => {
+    if (!recorder || !isRecording || isPaused) {
+      return false;
+    }
+
+    recorder.pauseRecording();
+    isPaused = true;
+    return true;
+  };
+
+  const resume = () => {
+    if (!recorder || !isRecording || !isPaused) {
+      return false;
+    }
+
+    recorder.resumeRecording();
+    isPaused = false;
+    return true;
   };
 
   const stopInternal = async () => {
@@ -193,6 +223,66 @@ window.audioRecorder = (() => {
     return parsedResponse;
   };
 
+  const getAudioContext = () => {
+    if (!audioContext) {
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContext) {
+        return null;
+      }
+      audioContext = new AudioContext();
+    }
+    return audioContext;
+  };
+
+  const playTone = (context, frequency, startAt, duration, gainNode) => {
+    const oscillator = context.createOscillator();
+    oscillator.type = "sine";
+    oscillator.frequency.value = frequency;
+    oscillator.connect(gainNode);
+    oscillator.start(startAt);
+    oscillator.stop(startAt + duration);
+  };
+
+  const playCue = async (cue) => {
+    const context = getAudioContext();
+    if (!context) {
+      return false;
+    }
+
+    const validCues = ["start", "stop", "pause", "resume"];
+    if (!validCues.includes(cue)) {
+      return false;
+    }
+
+    if (context.state === "suspended") {
+      await context.resume();
+    }
+
+    const gainNode = context.createGain();
+    gainNode.gain.value = 0.05;
+    gainNode.connect(context.destination);
+
+    const now = context.currentTime;
+    switch (cue) {
+      case "start":
+        playTone(context, 880, now, 0.08, gainNode);
+        playTone(context, 1320, now + 0.1, 0.1, gainNode);
+        break;
+      case "stop":
+        playTone(context, 520, now, 0.12, gainNode);
+        break;
+      case "pause":
+        playTone(context, 660, now, 0.12, gainNode);
+        break;
+      case "resume":
+        playTone(context, 780, now, 0.08, gainNode);
+        playTone(context, 1040, now + 0.09, 0.08, gainNode);
+        break;
+    }
+
+    return true;
+  };
+
   const blobToBase64 = (blob) =>
     new Promise((resolve, reject) => {
       const reader = new FileReader();
@@ -209,5 +299,5 @@ window.audioRecorder = (() => {
       reader.readAsDataURL(blob);
     });
 
-  return { start, stop, stopAndProcess };
+  return { start, stop, stopAndProcess, pause, resume, playCue };
 })();

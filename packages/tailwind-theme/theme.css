@@ -103,9 +103,26 @@
         background: radial-gradient(circle, rgba(251, 191, 36, 0.14), transparent 70%);
     }
 
+    :focus-visible {
+        outline: 2px solid var(--color-accent-400);
+        outline-offset: 3px;
+    }
+
 }
 
 @layer utilities {
+    .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+        border-width: 0;
+    }
+
     .rounded,
     .rounded-sm,
     .rounded-md,
